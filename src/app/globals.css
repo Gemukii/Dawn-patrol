@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/*
+ * Dawn Patrol design tokens.
+ *
+ * The page is a dawn scene: a blue-hour sky that warms to peach at the
+ * horizon, summits lit by alpenglow, valleys still in blue shadow. Content
+ * sits in that shadow (deep blue), set in an editorial serif for the big
+ * readings and a quiet grotesk for everything else.
+ *
+ * Danger colours are the European avalanche danger scale. Never change them.
+ */
+@theme {
+  --color-abyss: #070f1f;
+  --color-shadow: #0b1730;
+  --color-valley: #12234a;
+  --color-rule: #24385f;
+  --color-snow: #f3f1ec;
+  --color-haze: #9fb0c9;
+  --color-alpenglow: #f4a988;
+  --color-peach: #ffd2ad;
+  --color-ice: #8fc3ff;
+
+  /* Snow paper: the content surface below the dawn scene. */
+  --color-paper: #f4f1ea;
+  --color-paper-deep: #ebe6db;
+  --color-ink: #0f1d33;
+  --color-ink-soft: #56637a;
+  --color-rule-light: #d8d1c3;
+  --color-ember-ink: #b4471f;
+  /* Decoration only (contours, chart marks): too light for text on paper. */
+  --color-sky-ink: #2f6fca;
+
+  /* European avalanche danger scale (EAWS). */
+  --color-danger-1: #ccff66;
+  --color-danger-2: #ffff00;
+  --color-danger-3: #ff9900;
+  --color-danger-4: #ff0000;
+  --color-danger-5: #000000;
+
+  --animate-rise: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-settle: settle 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: translateY(24px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-serif-display), Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-shadow);
+}
+
+body {
+  color: var(--color-snow);
+  background: var(--color-shadow);
+}
+
+/* Big serif readings: lining, tabular figures, tight leading. */
+.reading {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Level 5 is drawn as the official red/black chequer. */
+.danger-5-pattern {
+  background-color: var(--color-danger-5);
+  background-image: repeating-conic-gradient(var(--color-danger-4) 0 25%, var(--color-danger-5) 0 50%);
+  background-size: 14px 14px;
+}
+
+/* Light, dark-on-paper hatch for "no data" fills. */
+.hatch-neutral {
+  background-color: var(--color-paper-deep);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--color-ink-soft) 22%, transparent) 5px 6px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-settle {
+    animation: none;
+  }
+}
