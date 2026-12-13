@@ -64,8 +64,8 @@ const LAYERS = [
   {
     // Foreground snowfield: still in blue shade, it becomes the page itself.
     d: ridgePath({ seed: 9, width: W, height: H, baseline: 712, amplitude: 70, roughness: 0.4 }),
-    top: "#b9c6d8",
-    bottom: "#f4f1ea",
+    top: "#b4c3d8",
+    bottom: "#eef2f6",
     opacity: 1,
   },
 ];

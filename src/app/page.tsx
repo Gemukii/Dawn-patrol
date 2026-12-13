@@ -1,5 +1,5 @@
 import { AtAGlance } from "@/components/AtAGlance";
-import { Hero } from "@/components/Hero";
+import { Hero, HeroLine } from "@/components/Hero";
 import { ResortSection } from "@/components/ResortSection";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RESORTS } from "@/config/resorts";
@@ -28,16 +28,35 @@ export default async function Home() {
   );
 
   const summaries = entries.flatMap((e) => (e.summary ? [e.summary] : []));
+  const text = briefing(summaries);
 
   return (
     <>
-      <Hero now={now} briefing={briefing(summaries)} />
+      <Hero
+        now={now}
+        current="/"
+        title={
+          <>
+            Before the{" "}
+            <br />
+            first lift
+          </>
+        }
+      >
+        <HeroLine>Avalanche danger and snow for Alpe d&apos;Huez and Les 2&nbsp;Alpes</HeroLine>
+        {text && (
+          // Can sit over the lit summits: the text glow keeps it readable.
+          <p className="on-scene mt-5 max-w-md animate-rise border-l-2 border-alpenglow pl-4 text-base leading-relaxed text-snow [animation-delay:100ms] sm:mt-6 sm:text-lg">
+            {text}
+          </p>
+        )}
+      </Hero>
       <div className="bg-paper text-ink">
         <main>
           <AtAGlance entries={entries} />
           <div className="mx-auto grid w-full max-w-6xl divide-y divide-rule-light lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {entries.map((entry, index) => (
-              <ResortSection key={entry.resort.slug} index={index} {...entry} />
+              <ResortSection key={entry.resort.slug} index={index} now={now} {...entry} />
             ))}
           </div>
         </main>

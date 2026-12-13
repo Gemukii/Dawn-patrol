@@ -11,7 +11,7 @@ export function FixtureBanner() {
       role="note"
       className="bg-alpenglow px-6 py-2 text-center text-sm font-medium text-ink sm:px-10"
     >
-      <strong className="font-semibold">Sample data — not live conditions.</strong>{" "}
+      <strong className="font-semibold">Sample data, not live conditions.</strong>{" "}
       This build reads fixtures, not the Météo-France and Open-Meteo APIs.
     </div>
   );

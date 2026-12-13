@@ -131,13 +131,29 @@ export type DangerLevel = 1 | 2 | 3 | 4 | 5;
 
 export type Aspect = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 
-export interface AltitudeDanger {
-  /** Danger level below `boundary` (or everywhere if there is no boundary). */
-  lower: DangerLevel;
-  /** Danger level above `boundary`, when the bulletin splits by altitude. */
-  upper: DangerLevel | null;
-  /** Altitude boundary in metres, if any. */
-  boundary: number | null;
+/** One danger level of the bulletin, and the level it moves to later in the day. */
+export interface DangerBand {
+  level: DangerLevel;
+  /** EVOLURISQUE: the level this band changes to during the day, if any. */
+  laterLevel: DangerLevel | null;
+}
+
+/**
+ * How the bulletin splits its danger. The BERA either gives one level for the
+ * whole massif, splits it at an altitude (`first` below, `second` above), or
+ * splits it geographically (east/west or south/north of the massif).
+ */
+export type DangerSplit =
+  | { kind: "none" }
+  | { kind: "altitude"; boundary: number }
+  | { kind: "geographic"; first: CompassSide; second: CompassSide };
+
+export type CompassSide = "north" | "south" | "east" | "west";
+
+export interface BulletinDanger {
+  first: DangerBand;
+  second: DangerBand | null;
+  split: DangerSplit;
 }
 
 export interface SnowDepthAtAltitude {
@@ -146,25 +162,52 @@ export interface SnowDepthAtAltitude {
   south: number | null; // cm
 }
 
+export interface SnowCover {
+  /** Day of the observation (YYYY-MM-DD). */
+  date: string | null;
+  /** Altitude of continuous snow cover on north and south slopes, m. */
+  limitNorth: number | null;
+  limitSouth: number | null;
+  levels: SnowDepthAtAltitude[];
+}
+
+export interface FreshSnowDay {
+  /** Day the 24 h window starts (YYYY-MM-DD), 06 UTC to 06 UTC. */
+  date: string;
+  min: number | null; // cm
+  max: number | null; // cm
+}
+
 export interface AvalancheBulletin {
   massifId: number;
+  /** Massif name as written by Météo-France. */
   massifName: string;
-  /** ISO 8601 timestamp of publication. */
+  /** ISO 8601 instant the bulletin was written. */
   issuedAt: string;
-  /** ISO 8601 timestamp until which the bulletin is valid. */
+  /** ISO 8601 instant until which the bulletin is valid. */
   validUntil: string;
-  /** Highest danger level of the day. */
+  /** True when this is an amended bulletin. */
+  amended: boolean;
+  /** Highest danger level of the validity period. */
   maxDanger: DangerLevel;
-  danger: AltitudeDanger;
-  /** Aspects most exposed to the danger. */
+  danger: BulletinDanger;
+  /** Aspects where the danger is greatest (the rose in the official bulletin). */
   exposedAspects: Aspect[];
-  /** Original French text, displayed as-is. */
+  /** Trend for the day after: highest level and its date (YYYY-MM-DD). */
+  outlook: { date: string | null; maxDanger: DangerLevel | null };
+  /** Original French text, displayed as-is. Empty sections are null. */
   textFr: {
+    dangerComment: string | null;
+    aspectsComment: string | null;
     summary: string | null;
     naturalAvalanches: string | null;
     triggeredAvalanches: string | null;
     snowpackStability: string | null;
     snowQuality: string | null;
+    outlook: string | null;
+    weather: string | null;
   };
-  snowDepths: SnowDepthAtAltitude[];
+  snowCover: SnowCover | null;
+  /** Fresh snow over 24 h at `altitude`: past days, then the forecast. */
+  freshSnow: { altitude: number | null; days: FreshSnowDay[] } | null;
 }

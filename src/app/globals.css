@@ -5,8 +5,8 @@
  *
  * The page is a dawn scene: a blue-hour sky that warms to peach at the
  * horizon, summits lit by alpenglow, valleys still in blue shadow. Content
- * sits in that shadow (deep blue), set in an editorial serif for the big
- * readings and a quiet grotesk for everything else.
+ * sits on snow paper below it. Type is Archivo: condensed for the big
+ * readings and headings, normal width for everything else.
  *
  * Danger colours are the European avalanche danger scale. Never change them.
  */
@@ -21,15 +21,18 @@
   --color-peach: #ffd2ad;
   --color-ice: #8fc3ff;
 
-  /* Snow paper: the content surface below the dawn scene. */
-  --color-paper: #f4f1ea;
-  --color-paper-deep: #ebe6db;
+  /* Snow in the morning shade: the content surface below the dawn scene.
+     Cool on purpose: alpenglow stays in the sky, and no warm accent competes
+     with the orange of danger level 3. */
+  --color-paper: #eef2f6;
+  --color-paper-deep: #e2e8ef;
   --color-ink: #0f1d33;
   --color-ink-soft: #56637a;
-  --color-rule-light: #d8d1c3;
-  --color-ember-ink: #b4471f;
+  --color-rule-light: #cdd6e1;
+  /* The one accent on paper: links, the freezing level, key labels. */
+  --color-accent-ink: #1d5bb0;
   /* Decoration only (contours, chart marks): too light for text on paper. */
-  --color-sky-ink: #2f6fca;
+  --color-sky-ink: #7fa6d6;
 
   /* European avalanche danger scale (EAWS). */
   --color-danger-1: #ccff66;
@@ -63,9 +66,26 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-serif-display), Georgia, serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Headings and names: Archivo condensed, like a trail sign. */
+@utility link {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent-ink) 60%, transparent);
+  text-underline-offset: 4px;
+  &:hover {
+    text-decoration-color: var(--color-accent-ink);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 72%;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 html {
@@ -78,18 +98,30 @@ body {
   background: var(--color-shadow);
 }
 
-/* Big serif readings: lining, tabular figures, tight leading. */
+/* Big readings: condensed, lining tabular figures, tight leading. */
 .reading {
-  font-family: var(--font-serif);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 68%;
+  font-weight: 600;
   font-variant-numeric: lining-nums tabular-nums;
-  line-height: 0.82;
-  letter-spacing: -0.02em;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
 }
 
+/* Section labels: sentence case, set apart by size and colour, not caps. */
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Text over the dawn scene: a soft dark halo keeps it readable over the
+   pale lit summits without boxing in the picture. */
+.on-scene {
+  text-shadow:
+    0 0 12px var(--color-abyss),
+    0 0 4px var(--color-abyss),
+    0 1px 2px var(--color-abyss);
 }
 
 /* Level 5 is drawn as the official red/black chequer. */

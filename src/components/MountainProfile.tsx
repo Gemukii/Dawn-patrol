@@ -30,7 +30,7 @@ const FREEZE_DRAW_MAX = ALT_MAX - 60;
  * can follow the breakpoint and never render below 12 px.
  */
 const SMALL_TEXT = "font-mono text-[16px] sm:text-[12px]";
-const BIG_TEXT = "font-serif text-[38px] sm:text-[34px]";
+const BIG_TEXT = "font-display text-[38px] sm:text-[34px]";
 
 const y = (alt: number) => PAD_TOP + ((ALT_MAX - alt) / (ALT_MAX - ALT_MIN)) * (H - PAD_TOP - PAD_BOTTOM);
 
@@ -194,7 +194,7 @@ export function MountainProfile({
               x2={W}
               y1={freeze.y}
               y2={freeze.y}
-              stroke="var(--color-ember-ink)"
+              stroke="var(--color-accent-ink)"
               strokeWidth="1.5"
               strokeDasharray="6 4"
             />
@@ -203,7 +203,7 @@ export function MountainProfile({
               y={freezeLabel.y}
               textAnchor={freezeLabel.left ? "start" : "end"}
               className={SMALL_TEXT}
-              fill="var(--color-ember-ink)"
+              fill="var(--color-accent-ink)"
               stroke="var(--color-paper)"
               strokeWidth="3"
               paintOrder="stroke"
@@ -222,7 +222,7 @@ export function MountainProfile({
           "Freezing level unavailable"
         ) : (
           <>
-            <span className="text-ember-ink">0 °C</span> altitude {formatInt(freezingLevel)} m
+            <span className="text-accent-ink">0 °C</span> altitude {formatInt(freezingLevel)} m
             {freeze?.off ? ` (${freeze.off} the frame)` : ""}
             {freezingSource ? ` · ${freezingSource} only` : ""}
           </>

@@ -1,4 +1,4 @@
-import type { DangerLevel } from "@/lib/types";
+import type { BulletinDanger, CompassSide, DangerBand, DangerLevel } from "@/lib/types";
 
 export interface DangerLevelInfo {
   level: DangerLevel;
@@ -22,4 +22,37 @@ export function dangerInfo(level: DangerLevel): DangerLevelInfo;
 export function dangerInfo(level: number): DangerLevelInfo | null;
 export function dangerInfo(level: number): DangerLevelInfo | null {
   return DANGER_LEVELS.find((entry) => entry.level === level) ?? null;
+}
+
+const SIDE_LABEL: Record<CompassSide, string> = {
+  north: "North of the massif",
+  south: "South of the massif",
+  east: "East of the massif",
+  west: "West of the massif",
+};
+
+export interface DangerRow {
+  /** Where this level applies: "Above 2,100 m", "East of the massif"… */
+  where: string;
+  band: DangerBand;
+}
+
+/**
+ * The bulletin's danger as display rows, the higher-risk part first: above
+ * the altitude boundary before below it.
+ */
+export function dangerRows(danger: BulletinDanger): DangerRow[] {
+  const { first, second, split } = danger;
+  if (!second || split.kind === "none") return [{ where: "Whole massif", band: first }];
+  if (split.kind === "altitude") {
+    const altitude = new Intl.NumberFormat("en-GB").format(split.boundary);
+    return [
+      { where: `Above ${altitude} m`, band: second },
+      { where: `Below ${altitude} m`, band: first },
+    ];
+  }
+  return [
+    { where: SIDE_LABEL[split.first], band: first },
+    { where: SIDE_LABEL[split.second], band: second },
+  ];
 }

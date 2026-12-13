@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { DangerBlock } from "@/components/DangerBlock";
 import { DataAge } from "@/components/DataAge";
 import { ModelSpread } from "@/components/ModelSpread";
@@ -24,12 +26,14 @@ export function ResortSection({
   bulletin,
   summary,
   index,
+  now,
 }: {
   resort: Resort;
   weather: DataResult<ResortForecast>;
   bulletin: DataResult<AvalancheBulletin>;
   summary: ResortSummary | null;
   index: number;
+  now: string;
 }) {
   const ids = {
     title: `${resort.slug}-title`,
@@ -45,14 +49,14 @@ export function ResortSection({
       aria-labelledby={ids.title}
     >
       <header>
-        <p className="eyebrow text-ember-ink">{resort.massif.name} massif</p>
-        <h2 id={ids.title} className="mt-3 font-serif text-6xl leading-[0.9] sm:text-7xl">
+        <p className="eyebrow text-accent-ink">{resort.massif.name} massif</p>
+        <h2 id={ids.title} className="mt-3 font-display text-6xl leading-[0.9] sm:text-7xl">
           {resort.name}
         </h2>
       </header>
 
       <div className="mt-8 border-t border-ink pt-7">
-        <DangerBlock bulletin={bulletin} headingId={ids.danger} />
+        <DangerBlock bulletin={bulletin} headingId={ids.danger} massifName={resort.massif.name} now={now} />
       </div>
 
       <section aria-labelledby={ids.profile} className="mt-8 border-t border-rule-light pt-7">
@@ -83,7 +87,7 @@ export function ResortSection({
       ) : (
         !weather.ok && (
           <div role="status" className="mt-8 border-t border-rule-light pt-7">
-            <p className="font-serif text-2xl">Forecast unavailable</p>
+            <p className="font-display text-2xl">Forecast unavailable</p>
             <p className="mt-1 text-sm text-ink-soft">{userMessage(weather.error, "weather")}</p>
           </div>
         )
@@ -103,6 +107,15 @@ export function ResortSection({
         )}
         <br />
         Sources: Open-Meteo · BERA Météo-France
+      </p>
+
+      <p className="mt-6">
+        <Link
+          href={`/resort/${resort.slug}`}
+          className="link text-sm font-medium"
+        >
+          Full bulletin and 3-day forecast for {resort.name}
+        </Link>
       </p>
     </article>
   );
@@ -124,21 +137,21 @@ function Weather({ resort, summary: s }: { resort: Resort; summary: ResortSummar
           <div>
             <p className="flex items-baseline gap-3">
               <span className="reading text-[clamp(5.5rem,22vw,9rem)]">{formatRange(s.snow72, formatSnow)}</span>
-              <span className="font-serif text-3xl text-ink-soft">cm</span>
+              <span className="font-display text-3xl text-ink-soft">cm</span>
             </p>
-            <p className="mt-3 text-sm text-ink-soft">Modelled snowfall · last 72 h</p>
+            <p className="mt-3 text-sm text-ink-soft">Modelled snowfall, last 72 h</p>
           </div>
           <div>
             <p className="flex items-baseline gap-2">
               <span className="reading text-6xl">{formatRange(s.snowNext24, formatSnow)}</span>
-              <span className="font-serif text-2xl text-ink-soft">cm</span>
+              <span className="font-display text-2xl text-ink-soft">cm</span>
             </p>
             <p className="mt-3 text-sm text-ink-soft">Next 24 h</p>
           </div>
         </div>
         <p className="mt-5 text-sm text-ink-soft">
-          {models > 1 ? `Range across ${models} models` : models === 1 ? "One model" : "No model data"} · last
-          24 h: <span className="font-medium text-ink">{formatRange(s.snow24, formatSnow)} cm</span>
+          Last 24 h: <span className="font-medium text-ink">{formatRange(s.snow24, formatSnow)} cm</span>
+          {models > 1 ? `, range across ${models} models` : models === 1 ? ", one model" : ", no model data"}
         </p>
         <div className="mt-6">
           <p className="mb-2 text-xs text-ink-soft">Last 72 h, model by model</p>
@@ -176,7 +189,7 @@ function Weather({ resort, summary: s }: { resort: Resort; summary: ResortSummar
             <dd className="mt-2 flex flex-col items-start">
               {kind ? (
                 <>
-                  <SkyIcon kind={kind} night={s.isDay === false} className="size-12 text-ember-ink" />
+                  <SkyIcon kind={kind} night={s.isDay === false} className="size-12 text-accent-ink" />
                   <span className="mt-1 text-xs text-ink-soft">{SKY_LABELS[kind]}</span>
                 </>
               ) : (

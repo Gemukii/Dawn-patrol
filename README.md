@@ -71,6 +71,7 @@ The app is built for [Vercel](https://vercel.com). All data fetching runs on the
   - `METEOFRANCE_API_KEY`: add it as a **Sensitive** variable, for Production and Preview.
   - `DAWN_PATROL_USE_FIXTURES`: **never** set it in Production. It may be set to `1` for Preview deployments if you want them to run without the API key.
   - `DAWN_PATROL_NOW`: fixture mode only. Leave it unset in Production.
+  - `CRON_SECRET`: optional, a long random string. It lets the daily cron in `vercel.json` refresh the BERA at 15:30 UTC, just after publication. Without it the bulletin still refreshes every hour.
 - **CI**: GitHub Actions runs lint, typecheck, tests and a fixture-mode build on every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ## Contributing

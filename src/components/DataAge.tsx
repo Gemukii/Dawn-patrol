@@ -29,7 +29,7 @@ function relative(ageMs: number): string {
 /**
  * An absolute timestamp (formatted on the server and passed in, so it never
  * depends on the browser locale), followed after hydration by its age.
- * Older than three hours, it is flagged in ember as possibly outdated.
+ * Older than three hours, it is flagged in the accent colour as possibly outdated.
  */
 export function DataAge({
   iso,
@@ -50,7 +50,7 @@ export function DataAge({
     <span className={className}>
       <time dateTime={iso}>{label}</time>
       {age !== null && (
-        <span className={stale ? "font-medium text-ember-ink" : undefined}>
+        <span className={stale ? "font-medium text-accent-ink" : undefined}>
           {" · "}
           {relative(Math.max(0, age))}
           {stale && " · may be outdated"}

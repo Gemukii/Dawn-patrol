@@ -47,7 +47,7 @@ export function formatTemperature(value: number | null | undefined): string {
   return isNumber(value) ? `${round(value)}°` : DASH;
 }
 
-const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
+export const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
 
 /** 8-point compass label of a direction in degrees ("NW"), or a dash. */
 export function formatCompass(degrees: number | null): string {
@@ -94,11 +94,22 @@ export function formatLongDate(iso: string): string {
   return date ? longDateFormat.format(date) : DASH;
 }
 
+/** "Sat 6 Dec" in Paris time. */
+function dayLabel(date: Date): string {
+  const parts: Record<string, string> = {};
+  for (const part of shortDateFormat.formatToParts(date)) parts[part.type] = part.value;
+  return `${parts.weekday} ${parts.day} ${parts.month}`;
+}
+
 /** "Sat 6 Dec, 06:10" in Paris time. */
 export function formatDateTime(iso: string): string {
   const date = parseInstant(iso);
-  if (!date) return DASH;
-  const parts: Record<string, string> = {};
-  for (const part of shortDateFormat.formatToParts(date)) parts[part.type] = part.value;
-  return `${parts.weekday} ${parts.day} ${parts.month}, ${timeFormat.format(date)}`;
+  return date ? `${dayLabel(date)}, ${timeFormat.format(date)}` : DASH;
+}
+
+/** "Sun 13 Dec" for a local `YYYY-MM-DD` date. */
+export function formatDay(date: string): string {
+  // Noon UTC is the same calendar day in Paris all year round.
+  const parsed = parseInstant(`${date}T12:00:00Z`);
+  return parsed ? dayLabel(parsed) : DASH;
 }

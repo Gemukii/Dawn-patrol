@@ -41,20 +41,20 @@ function Row({ resort, bulletin, summary }: GlanceEntry) {
       {bulletin.ok && info ? (
         // The level is spelled out in the text next to the chip.
         <span className={`grid size-14 shrink-0 place-items-center ring-1 ring-ink/15 ${info.swatch}`} aria-hidden>
-          <span className="text-4xl leading-none font-bold tabular-nums">{bulletin.data.maxDanger}</span>
+          <span className="text-4xl leading-none font-semibold tabular-nums">{bulletin.data.maxDanger}</span>
         </span>
       ) : (
         <span
           className="hatch-neutral grid size-14 shrink-0 place-items-center text-ink-soft ring-1 ring-ink/15"
           aria-hidden
         >
-          <span className="text-4xl leading-none font-bold">–</span>
+          <span className="text-4xl leading-none font-semibold">–</span>
         </span>
       )}
 
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-baseline justify-between gap-x-3">
-          <span className="font-serif text-2xl leading-tight underline-offset-4 group-hover:underline">
+          <span className="font-display text-2xl leading-tight underline-offset-4 group-hover:underline">
             {resort.name}
           </span>
           <span className={`text-sm ${info ? "font-medium text-ink" : "text-ink-soft"}`}>

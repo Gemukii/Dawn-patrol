@@ -44,3 +44,6 @@ next-env.d.ts
 # local AI tooling: Claude Code settings and the AGENTS.md file `next dev` regenerates
 /.claude/
 /AGENTS.md
+
+# design explorations (static canvases), not part of the site
+/design/

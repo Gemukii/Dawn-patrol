@@ -6,7 +6,7 @@ export interface ModelValue {
 }
 
 // Marks are decoration: every value is also printed as text below.
-const MARKS = ["bg-ink", "bg-ember-ink", "bg-sky-ink"] as const;
+const MARKS = ["bg-ink", "bg-accent-ink", "bg-sky-ink"] as const;
 
 /**
  * Where each weather model lands on one shared scale. The highlighted band
@@ -26,7 +26,7 @@ export function ModelSpread({ values, unit }: { values: ModelValue[]; unit: stri
       <div className="relative h-6" aria-hidden>
         <div className="absolute inset-x-0 top-1/2 h-px bg-rule-light" />
         <div
-          className="absolute top-1/2 h-[3px] -translate-y-1/2 bg-ember-ink/25"
+          className="absolute top-1/2 h-[3px] -translate-y-1/2 bg-accent-ink/25"
           style={{ left: pct(low), width: `calc(${pct(max)} - ${pct(low)})` }}
         />
         {values.map((v, i) =>

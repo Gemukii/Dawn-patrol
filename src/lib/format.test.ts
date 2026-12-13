@@ -4,6 +4,7 @@ import {
   DASH,
   formatCompass,
   formatDateTime,
+  formatDay,
   formatInt,
   formatLongDate,
   formatRange,
@@ -122,5 +123,13 @@ describe("dates in Paris time", () => {
     expect(formatTime("nope")).toBe(DASH);
     expect(formatDateTime("")).toBe(DASH);
     expect(formatLongDate("nope")).toBe(DASH);
+  });
+});
+
+describe("formatDay", () => {
+  it("reads a local date on its own calendar day, in winter and summer", () => {
+    expect(formatDay("2026-12-13")).toBe("Sun 13 Dec");
+    expect(formatDay("2026-07-01")).toBe("Wed 1 Jul");
+    expect(formatDay("nope")).toBe(DASH);
   });
 });

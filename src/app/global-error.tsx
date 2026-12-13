@@ -18,7 +18,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
         style={{
           margin: 0,
           minHeight: "100vh",
-          background: "#f4f1ea",
+          background: "#eef2f6",
           color: "#0f1d33",
           fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
           lineHeight: 1.5,
@@ -26,10 +26,10 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
       >
         <title>Something went wrong · Dawn Patrol</title>
         <div style={{ background: "#0b1730", color: "#f3f1ec", padding: "20px 24px" }}>
-          <span style={{ fontFamily: "Georgia, serif", fontSize: 24 }}>Dawn Patrol</span>
+          <span style={{ fontFamily: "system-ui, sans-serif", fontSize: 24 }}>Dawn Patrol</span>
         </div>
         <main style={{ maxWidth: 640, margin: "0 auto", padding: "48px 24px" }}>
-          <h1 style={{ fontFamily: "Georgia, serif", fontWeight: 400, fontSize: 36, margin: 0 }}>
+          <h1 style={{ fontFamily: "system-ui, sans-serif", fontWeight: 400, fontSize: 36, margin: 0 }}>
             Something went wrong.
           </h1>
           <p style={{ color: "#56637a", fontSize: 16 }}>
@@ -45,7 +45,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
               border: 0,
               borderRadius: 999,
               background: "#0f1d33",
-              color: "#f4f1ea",
+              color: "#eef2f6",
               fontSize: 14,
               cursor: "pointer",
             }}
@@ -56,7 +56,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
             style={{
               marginTop: 32,
               paddingTop: 24,
-              borderTop: "1px solid #d8d1c3",
+              borderTop: "1px solid #cdd6e1",
               color: "#56637a",
               fontSize: 14,
             }}
